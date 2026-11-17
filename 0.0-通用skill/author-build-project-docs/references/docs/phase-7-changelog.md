@@ -1,6 +1,6 @@
 # 阶段7：生成变更日志
 
-为每个已文档化的模块（包括基础模块和业务模块）生成 `docs/{模块}/CHANGELOG.md`。静态文档描述"是什么"，CHANGELOG 描述"最近改了什么"。
+为每个已文档化的模块（包括基础模块和业务模块）生成 `.claude/docs/{模块}/CHANGELOG.md`。静态文档描述"是什么"，CHANGELOG 描述"最近改了什么"。
 
 > 基础模块（如 common、dao）的变更往往影响所有业务模块，CHANGELOG 对排查跨模块 bug 尤为重要。
 
@@ -40,7 +40,7 @@ git show --stat {commit-hash} -- {公共模块目录}/
 
 如果 CHANGELOG.md 已存在，先提取已记录的 commit hash，跳过已有条目：
 ```bash
-grep -oP '(?<=\*\*提交\*\*: |Commit\*\*: )[a-f0-9, ]+' .claude/docs/{模块}/CHANGELOG.md
+grep -oE '\*\*(提交|Commit)\*\*: [a-f0-9, ]+' .claude/docs/{模块}/CHANGELOG.md | grep -oE '[a-f0-9]{7,}'
 ```
 
 ## 7.4 分析每个提交

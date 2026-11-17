@@ -26,6 +26,7 @@
 - [API 详情](api-{域}.md)
 - [数据模型](data-model.md)
 - [开发清单](dev-checklist.md)
+- [代码模式](code-patterns.md)（如有）
 ```
 
 ### api-{域}.md — API 详细设计
@@ -109,18 +110,40 @@ workspace 1:N workspace_member N:1 user
 - 禁止 SELECT *
 ```
 
+### code-patterns.md — 模块代码模式（可选，有特定模式时生成）
+
+模块使用了设计模式、策略注册、扩展点机制，或有本模块特有的技术约定（流式返回、异步任务、回调验签等）时生成：
+
+```markdown
+# {模块} 代码模式
+
+## 新增一个标准功能的步骤
+1. 在 vo/ 下定义 Request/Response（命名与校验注解模板）
+2. 在 dao/ 下建 Mapper（继承 BaseMapper）
+3. 在 service/ 下定义接口与实现（事务与异常模板）
+4. 在 controller/ 下暴露端点（注解模板）
+
+## 设计模式用法
+| 模式 | 场景 | 关键类 |
+|------|------|--------|
+| 策略 | 按渠道分流处理 | ChannelHandler + 注册中心 |
+
+## 扩展点
+接入新渠道：实现 XxxHandler → 注册到工厂 → 补枚举
+```
+
 ## 5.2 执行流程
 
 ```
 1. 按模块优先级顺序，逐模块处理
-2. 每个模块：写 README → api-*.md → data-model.md → dev-checklist.md
+2. 每个模块：写 README → api-*.md → data-model.md → dev-checklist.md（→ code-patterns.md，如有特定模式）
 3. 写完一个模块 → 更新 _progress.md
 4. 全部完成 → 更新 CLAUDE.md 的文档索引 → 删除 _progress.md
 ```
 
 ## 5.3 完成标志
 
-- 每个功能模块都有 README + api-*.md + data-model.md + dev-checklist.md
+- 每个功能模块都有 README + api-*.md + data-model.md + dev-checklist.md（有特定模式的还有 code-patterns.md）
 - CLAUDE.md 的文档索引链接到所有文件
 - `_progress.md` 已删除
 
@@ -131,8 +154,8 @@ workspace 1:N workspace_member N:1 user
 ```
 | 模块 | 文档 | API数 | 备注 |
 |------|------|-------|------|
-| .claude/CLAUDE.md | 已完成 | - | 开发指南 |
-| docs/workspace/ | 已完成 | 8 | README + api + data-model + checklist |
-| docs/user/ | 已完成 | 5 | README + api + data-model + checklist |
-| docs/_task-list.md | 已完成 | - | 完整开发任务清单 |
+| CLAUDE.md | 已完成 | - | 开发指南 |
+| .claude/docs/workspace/ | 已完成 | 8 | README + api + data-model + checklist |
+| .claude/docs/user/ | 已完成 | 5 | README + api + data-model + checklist |
+| .claude/docs/_task-list.md | 已完成 | - | 完整开发任务清单 |
 ```

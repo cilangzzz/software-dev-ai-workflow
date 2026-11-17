@@ -29,7 +29,13 @@
 
 ## 4. 现有文档
 
-检查已有的文档、README、注释。
+检查已有的文档、README、注释，并**确定全流程沿用的输出位置**：
+
+- 已有 `docs/modules/` 目录 → 主索引 = 根 `CLAUDE.md`（补 `docs/README.md` 总索引），模块文档根 = `docs/modules/`
+- 已有 `.claude/docs/` 目录 → 沿用其为主索引/文档根（主索引为 `.claude/CLAUDE.md` 时保持不动）
+- 都没有 → 主索引 = 根 `CLAUDE.md`，模块文档根 = `.claude/docs/`
+
+确定后写入探查结果表，后续所有阶段不再重新判断；下文 `.claude/docs/` 路径按此替换。
 
 ## 5. 输出格式
 
@@ -48,6 +54,7 @@
 技术栈: Java 17 / Spring Boot 3.x / Maven
 构建命令: mvn clean package -DskipTests
 模块总数: {N}
+文档输出: 主索引=根 CLAUDE.md / 模块文档根=.claude/docs/（或 docs/modules/）
 ```
 
 **等用户确认后再继续。** 如果用户指出遗漏或分类错误，先修正再进入下一阶段。

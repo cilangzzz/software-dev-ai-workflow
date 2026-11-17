@@ -1,6 +1,6 @@
 # 阶段4：生成 CLAUDE.md 开发指南
 
-基于前3个阶段的结果，生成 `.claude/CLAUDE.md` 作为 AI 编程的项目级开发指南。
+基于前3个阶段的结果，生成项目根 `CLAUDE.md` 作为 AI 编程的项目级开发指南（Claude Code 自动加载）。
 
 **执行前必须阅读**：
 - [java-code.md](../standards/java-code.md) — Java 代码规范

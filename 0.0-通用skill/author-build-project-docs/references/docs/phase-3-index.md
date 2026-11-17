@@ -1,6 +1,6 @@
-# 阶段3：编写 .claude/CLAUDE.md（主索引）
+# 阶段3：编写 CLAUDE.md（主索引）
 
-输出路径：`.claude/CLAUDE.md`（所有文档统一放在 `.claude/` 目录下）。
+输出路径：项目根 `CLAUDE.md`（Claude Code 自动加载；阶段1若判定沿用 `.claude/CLAUDE.md` 则写到那里）。
 
 ## 必须包含的章节
 
@@ -40,7 +40,7 @@
 
 ## 文档索引
 {链接到所有 .claude/docs/ 文件的索引表，标记完成状态}
-{注意：CLAUDE.md 和 docs/ 都在 .claude/ 下，链接用相对路径 docs/{模块}/xxx.md}
+{注意：主索引在项目根、docs/ 在 .claude/ 下时，链接用相对路径 .claude/docs/{模块}/xxx.md；docs/modules/ 布局则为 docs/modules/{模块}/xxx.md}
 ```
 
 ## 关键规则
@@ -52,7 +52,7 @@
 
 ## 写入进度
 
-CLAUDE.md 写完后，创建或更新 `.claude/docs/_progress.md`：
+CLAUDE.md 写完后，创建 `.claude/docs/_progress.md`：
 
 ```markdown
 # 执行进度

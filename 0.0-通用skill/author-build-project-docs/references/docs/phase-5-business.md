@@ -10,8 +10,8 @@
 - 关键服务流程（仅非平凡的）
 - 数据模型引用（尽量链接到基础层文档）
 - 模块特定配置
+- 本模块代码模式索引（链接到 code-patterns.md，如存在）
 - 本模块已知坑点
-
 ### 必须创建：按 API 分组拆分的子文件
 
 **只要模块对外暴露了 API（不论形式），就必须为每个 API 分组创建独立的 api-{域}.md 文件。**
@@ -27,9 +27,27 @@ API 的形式包括但不限于：
 按**业务域**拆分，每个域一个文件：
 - `docs/{模块}/api-{域}.md` — 该域下所有 API 的详细文档（路径/方法签名、参数、返回值、调用示例）
 - `docs/{模块}/data-model.md` — 模块核心数据模型（DTO/VO/PO/Tool参数 及其关系）
+- `docs/{模块}/code-patterns.md` — 模块代码模式与扩展指南（有可复用编码模式的模块必须有）
 - `docs/{模块}/pitfalls.md` — 已知坑点和注意事项
 
-README.md 的作用是**索引**，api-*.md 才是**详情**。README 中必须有「详细文档」章节链接到所有 api-*.md。
+README.md 的作用是**索引**，api-*.md / code-patterns.md 才是**详情**。README 中必须有「详细文档」章节链接到所有 api-*.md 和 code-patterns.md。
+
+### code-patterns.md 写什么
+
+模块存在以下任一情况时**必须**生成：
+- 有固定的 Controller/Service/Mapper 编写套路（"在本模块新增一个标准 CRUD 的完整步骤"）
+- 使用了设计模式（工厂/策略/模板方法/组合等），或有策略注册、渠道接入等扩展点
+- 有本模块特有的技术约定（如 SSE 流式返回、异步 Job 同步、回调验签）
+
+内容结构：
+```markdown
+# {模块} 代码模式
+## 新增一个标准功能的步骤   （文件清单 + 顺序 + 每步模板）
+## 设计模式用法             （模式 × 应用场景 × 关键类）
+## 扩展点                   （接入新渠道/新类型的操作路径）
+```
+
+纯工具库模块没有上述情况时不生成，不算缺失。
 
 ### 判断标准
 
@@ -38,6 +56,9 @@ README.md 的作用是**索引**，api-*.md 才是**详情**。README 中必须�
 该模块对外暴露了 API 吗？（Controller / @Tool / gRPC Service / Handler / ...）
 → 没有：只写 README（如纯工具库模块）
 → 有：按业务域拆分 api-{域}.md + data-model.md + pitfalls.md
+该模块有可复用编码模式/设计模式用法/扩展点吗？
+→ 有：写 code-patterns.md 并在 README「详细文档」章节链接
+→ 没有：跳过（不算缺失）
 ```
 
 ---
@@ -51,10 +72,11 @@ README.md 的作用是**索引**，api-*.md 才是**详情**。README 中必须�
    → 没有（纯工具库/纯模型模块）：跳到步骤 6
    → 有：继续步骤 4-5
 4. 按业务域拆分，每个域写一个 api-{域}.md + 写 data-model.md + 写 pitfalls.md
-5. 验证所有文件已写入（ls 检查）
-6. 更新 _progress.md：将该模块从 ⏳ 改为 ✅，补充文件清单
-7. 进入下一个模块，回到步骤1
-8. 处理 3+ 个大模块后，主动提示用户：
+5. 判断并写 code-patterns.md（有可复用模式/扩展点的模块必须写）
+6. 验证所有文件已写入（ls 检查）
+7. 更新 _progress.md：将该模块从 ⏳ 改为 ✅，补充文件清单
+8. 进入下一个模块，回到步骤1
+9. 处理 3+ 个大模块后，主动提示用户：
    「建议开新会话继续，运行 /build-project-docs 会自动读取 _progress.md 进入增量模式」
 ```
 
@@ -64,8 +86,8 @@ README.md 的作用是**索引**，api-*.md 才是**详情**。README 中必须�
 
 ```markdown
 ## 阶段5 业务模块
-- oss: ✅ README + api-bucket + api-cluster + api-region + api-user + api-ec + api-schedule + data-model + pitfalls (7域/124个API)
-- mcp-obs: ✅ README + api-tools + data-model + pitfalls (1域/15个Tool)
+- oss: ✅ README + api-bucket + api-cluster + api-region + api-user + api-ec + api-schedule + data-model + code-patterns + pitfalls (7域/124个API)
+- mcp-obs: ✅ README + api-tools + data-model + pitfalls (1域/15个Tool，无独立代码模式)
 - hdfs-server: ⏳ 待处理
 - hdfs-service: ⏳ 待处理
 ```
@@ -86,13 +108,15 @@ README.md 的作用是**索引**，api-*.md 才是**详情**。README 中必须�
 - ❌ 处理大量模块后不提示用户（应建议开新会话继续）
 - ❌ **只写 README 不写 api-*.md 子文件就算"完成"**
 - ❌ 把所有 API 详情全塞进 README 里
+- ❌ 有明确设计模式用法/扩展点的模块却不写 code-patterns.md
+- ❌ code-patterns.md 大段复制源码（应提炼为步骤、模板和关键类索引）
 
 ### 完成标志
 
 阶段5完成的判定标准：
 - 每个对外暴露 API 的模块都有对应的 api-*.md 文件
-- 每个业务模块都有 data-model.md + pitfalls.md
-- 每个 README.md 都有「详细文档」章节链接到所有子文件
+- 每个业务模块都有 data-model.md + pitfalls.md；有可复用模式的模块还有 code-patterns.md
+- 每个 README.md 都有「详细文档」章节链接到所有子文件（含 code-patterns.md，如存在）
 - `_progress.md` 中所有业务模块标记为 ✅，阶段5标记为 `✅ 已完成`
 
 > 注意：`_progress.md` 在阶段8验证全部通过后才删除，阶段5完成时**不要删**。
